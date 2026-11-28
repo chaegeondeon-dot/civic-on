@@ -180,7 +180,10 @@ function showPolicyIdeas() {
     const content = document.createElement("p");
     content.textContent = idea.content;
 
-    card.append(title, category, content);
+    const date = document.createElement("small");
+date.textContent = "등록일: " + (idea.date || "날짜 정보 없음");
+
+card.append(title, category, content, date);
     policyList.appendChild(card);
   });
 }
@@ -196,7 +199,12 @@ if (policySubmit) {
       return;
     }
 
-    policyIdeas.unshift({ title, category, content });
+    policyIdeas.unshift({
+  title,
+  category,
+  content,
+  date: new Date().toLocaleDateString("ko-KR")
+});
 
     localStorage.setItem(
       "civic_policy_ideas",
