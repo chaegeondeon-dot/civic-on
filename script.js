@@ -151,3 +151,65 @@ if (chartCanvas && typeof Chart !== "undefined") {
     }
   });
 }
+// CIVIC ON 시민 정책 제안 기능
+const policyTitle = document.getElementById("policyTitle");
+const policyCategory = document.getElementById("policyCategory");
+const policyContent = document.getElementById("policyContent");
+const policySubmit = document.getElementById("policySubmit");
+const policyList = document.getElementById("policyList");
+
+let policyIdeas = JSON.parse(
+  localStorage.getItem("civic_policy_ideas") || "[]"
+);
+
+function showPolicyIdeas() {
+  if (!policyList) return;
+
+  policyList.innerHTML = "";
+
+  policyIdeas.forEach((idea) => {
+    const card = document.createElement("div");
+    card.className = "policy-card";
+
+    const title = document.createElement("h3");
+    title.textContent = idea.title;
+
+    const category = document.createElement("p");
+    category.textContent = "분야: " + idea.category;
+
+    const content = document.createElement("p");
+    content.textContent = idea.content;
+
+    card.append(title, category, content);
+    policyList.appendChild(card);
+  });
+}
+
+if (policySubmit) {
+  policySubmit.addEventListener("click", () => {
+    const title = policyTitle.value.trim();
+    const category = policyCategory.value;
+    const content = policyContent.value.trim();
+
+    if (!title || !category || !content) {
+      alert("모든 항목을 입력해 주세요.");
+      return;
+    }
+
+    policyIdeas.unshift({ title, category, content });
+
+    localStorage.setItem(
+      "civic_policy_ideas",
+      JSON.stringify(policyIdeas)
+    );
+
+    policyTitle.value = "";
+    policyCategory.value = "";
+    policyContent.value = "";
+
+    showPolicyIdeas();
+    alert("정책 제안이 등록되었습니다!");
+  });
+}
+
+showPolicyIdeas();
