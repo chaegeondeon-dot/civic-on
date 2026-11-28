@@ -625,3 +625,61 @@ footer small {
   background: #A33B3B;
   color: #FFFFFF;
 }
+/* 지역 정보 서비스 */
+.region-section {
+  padding: 80px 8%;
+  background: #FFFFFF;
+}
+
+.region-search {
+  max-width: 750px;
+  margin: 30px auto;
+  display: flex;
+  gap: 12px;
+}
+
+.region-search select {
+  flex: 1;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid #DCE2EA;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+.region-search button {
+  padding: 14px 20px;
+  background: #14243A;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+}
+
+#regionResult {
+  max-width: 750px;
+  margin: 20px auto;
+}
+
+.region-card {
+  padding: 25px;
+  background: #F5F7FA;
+  border-radius: 12px;
+  border-top: 4px solid #B8954B;
+}
+
+.region-card h3 {
+  color: #14243A;
+  margin-bottom: 12px;
+}
+
+.region-card p {
+  color: #5D6878;
+  line-height: 1.8;
+}
+
+@media (max-width: 600px) {
+  .region-search {
+    flex-direction: column;
+  }
+}
