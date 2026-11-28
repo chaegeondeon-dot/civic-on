@@ -1,0 +1,309 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --navy: #14243A;
+  --gold: #B8954B;
+  --white: #FFFFFF;
+  --bg: #F5F7FA;
+  --text: #27364A;
+  --muted: #788597;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Noto Sans KR', sans-serif;
+  background: var(--white);
+  color: var(--text);
+  line-height: 1.7;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.header {
+  min-height: 76px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: white;
+  border-bottom: 1px solid #E9EDF2;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 800;
+  color: var(--navy);
+  letter-spacing: -1px;
+}
+
+.logo span {
+  color: var(--gold);
+}
+
+.header nav {
+  display: flex;
+  gap: 30px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.header nav a:hover {
+  color: var(--gold);
+}
+
+.menu-button {
+  display: none;
+  border: 0;
+  background: none;
+  font-size: 25px;
+  color: var(--navy);
+}
+
+.hero {
+  min-height: 510px;
+  padding: 100px 9%;
+  background: linear-gradient(120deg, #14243A, #243D5C);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.hero-label {
+  color: #D8B86E;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin-bottom: 25px;
+}
+
+.hero h1 {
+  font-size: clamp(36px, 6vw, 58px);
+  line-height: 1.35;
+  letter-spacing: -2px;
+  margin-bottom: 20px;
+}
+
+.hero h1 span {
+  color: #D8B86E;
+}
+
+.hero p {
+  color: #D1D9E3;
+  font-size: 16px;
+  margin-bottom: 35px;
+}
+
+.main-button {
+  background: var(--gold);
+  color: white;
+  padding: 13px 26px;
+  border-radius: 5px;
+  font-weight: 700;
+  transition: .25s;
+}
+
+.main-button:hover {
+  background: #A17C35;
+  transform: translateY(-2px);
+}
+
+.dashboard {
+  padding: 90px 8%;
+  background: var(--bg);
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.section-heading span,
+.information > span {
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.section-heading h2 {
+  font-size: 32px;
+  color: var(--navy);
+  margin: 8px 0;
+}
+
+.section-heading p {
+  color: var(--muted);
+}
+
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  max-width: 1150px;
+  margin: auto;
+}
+
+.service-card {
+  background: white;
+  padding: 30px 25px;
+  border: 1px solid #E8EDF2;
+  border-radius: 12px;
+  transition: .25s;
+}
+
+.service-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--gold);
+  box-shadow: 0 12px 30px #14243A12;
+}
+
+.service-icon {
+  font-size: 32px;
+  margin-bottom: 15px;
+}
+
+.service-card h3 {
+  font-size: 19px;
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+
+.service-card p {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.service-card > span {
+  color: var(--gold);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.information {
+  padding: 100px 10%;
+  background: white;
+  text-align: center;
+}
+
+.information h2 {
+  font-size: 36px;
+  color: var(--navy);
+  margin: 15px 0;
+}
+
+.information p {
+  max-width: 580px;
+  margin: auto;
+  color: var(--muted);
+}
+
+.simple-sections {
+  padding: 65px 9%;
+  border-top: 1px solid #E9EDF2;
+}
+
+.simple-sections h2 {
+  color: var(--navy);
+  margin-bottom: 10px;
+}
+
+.simple-sections p {
+  color: var(--muted);
+}
+
+footer {
+  background: var(--navy);
+  color: white;
+  padding: 45px 8%;
+  text-align: center;
+}
+
+footer .logo {
+  color: white;
+  margin-bottom: 10px;
+}
+
+footer p {
+  color: #D1D9E3;
+  margin-bottom: 18px;
+}
+
+footer small {
+  color: #AAB6C5;
+}
+
+@media (max-width: 760px) {
+  .header {
+    padding: 0 5%;
+  }
+
+  .menu-button {
+    display: block;
+  }
+
+  .header nav {
+    display: none;
+    position: absolute;
+    top: 76px;
+    left: 0;
+    width: 100%;
+    background: white;
+    flex-direction: column;
+    gap: 0;
+    box-shadow: 0 8px 15px #00000010;
+  }
+
+  .header nav.active {
+    display: flex;
+  }
+
+  .header nav a {
+    padding: 15px 7%;
+    border-top: 1px solid #EDF0F3;
+  }
+
+  .hero {
+    min-height: 440px;
+    padding: 75px 7%;
+  }
+
+  .hero p {
+    font-size: 14px;
+  }
+
+  .dashboard {
+    padding: 65px 6%;
+  }
+
+  .service-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .section-heading h2 {
+    font-size: 27px;
+  }
+
+  .information h2 {
+    font-size: 29px;
+  }
+}
