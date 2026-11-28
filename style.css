@@ -609,3 +609,19 @@ footer small {
   line-height: 1.7;
   overflow-wrap: anywhere;
 }
+/* 정책 제안 삭제 버튼 */
+.policy-delete {
+  margin-top: 15px;
+  padding: 9px 16px;
+  background: #FFFFFF;
+  color: #A33B3B;
+  border: 1px solid #E2BDBD;
+  border-radius: 7px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.policy-delete:hover {
+  background: #A33B3B;
+  color: #FFFFFF;
+}
