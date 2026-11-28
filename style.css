@@ -588,3 +588,24 @@ footer small {
   max-width: 750px;
   margin: 20px auto;
 }
+/* 정책 제안 카드 */
+.policy-card {
+  background: #FFFFFF;
+  padding: 22px;
+  margin: 15px 0;
+  border-radius: 12px;
+  border-left: 4px solid #B8954B;
+  box-shadow: 0 3px 15px rgba(20, 36, 58, 0.06);
+}
+
+.policy-card h3 {
+  color: #14243A;
+  margin-bottom: 10px;
+  font-size: 19px;
+}
+
+.policy-card p {
+  color: #5D6878;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
