@@ -536,3 +536,55 @@ footer small {
   width: 100% !important;
   max-width: 100%;
 }
+/* 시민 정책 제안 */
+.policy-section {
+  padding: 80px 8%;
+  background: #F5F7FA;
+}
+
+.policy-form {
+  max-width: 750px;
+  margin: 30px auto;
+  padding: 30px;
+  background: #FFFFFF;
+  border-radius: 14px;
+  box-shadow: 0 5px 25px rgba(20, 36, 58, 0.08);
+}
+
+.policy-form input,
+.policy-form select,
+.policy-form textarea {
+  width: 100%;
+  padding: 15px;
+  margin-bottom: 15px;
+  border: 1px solid #DCE2EA;
+  border-radius: 8px;
+  font-size: 15px;
+  box-sizing: border-box;
+}
+
+.policy-form textarea {
+  min-height: 150px;
+  resize: vertical;
+}
+
+.policy-form button {
+  width: 100%;
+  padding: 15px;
+  background: #14243A;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.policy-form button:hover {
+  background: #B8954B;
+}
+
+#policyList {
+  max-width: 750px;
+  margin: 20px auto;
+}
