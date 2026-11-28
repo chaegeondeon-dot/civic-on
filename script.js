@@ -183,7 +183,26 @@ function showPolicyIdeas() {
     const date = document.createElement("small");
 date.textContent = "등록일: " + (idea.date || "날짜 정보 없음");
 
-card.append(title, category, content, date);
+const deleteButton = document.createElement("button");
+deleteButton.textContent = "제안 삭제";
+deleteButton.className = "policy-delete";
+
+deleteButton.addEventListener("click", () => {
+  if (!confirm("이 제안을 삭제할까요?")) return;
+
+  policyIdeas = policyIdeas.filter(
+    (item) => item !== idea
+  );
+
+  localStorage.setItem(
+    "civic_policy_ideas",
+    JSON.stringify(policyIdeas)
+  );
+
+  showPolicyIdeas();
+});
+
+card.append(title, category, content, date, deleteButton);
     policyList.appendChild(card);
   });
 }
