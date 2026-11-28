@@ -119,3 +119,35 @@ searchInput.addEventListener("keydown", function(event) {
     performSearch();
   }
 });
+// CIVIC ON 통계 그래프
+const chartCanvas = document.getElementById("socialChart");
+
+if (chartCanvas && typeof Chart !== "undefined") {
+  new Chart(chartCanvas, {
+    type: "bar",
+    data: {
+      labels: ["인구", "교육", "경제", "환경"],
+      datasets: [{
+        label: "예시 지표 (임의 점수)",
+        data: [75, 60, 85, 70],
+        backgroundColor: [
+          "#14243A",
+          "#B8954B",
+          "#54718F",
+          "#9AAABD"
+        ],
+        borderRadius: 8
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      scales: {
+        y: {
+          beginAtZero: true,
+          max: 100
+        }
+      }
+    }
+  });
+}
