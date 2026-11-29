@@ -240,33 +240,39 @@ if (policySubmit) {
 }
 
 showPolicyIdeas();
+
 // CIVIC ON 지역 정보 기능
-const regionSelect = document.getElementById("regionSelect");
-const regionSearchButton = document.getElementById("regionSearchButton");
-const regionResult = document.getElementById("regionResult");
+document.addEventListener("DOMContentLoaded", function () {
+  const regionSelect = document.getElementById("regionSelect");
+  const regionSearchButton = document.getElementById("regionSearchButton");
+  const regionResult = document.getElementById("regionResult");
 
-const regionData = {
-  "서울": "대한민국의 수도이며 행정·경제·문화의 중심지입니다.",
-  "부산": "대한민국의 대표적인 항구도시이자 해양도시입니다.",
-  "대구": "영남권의 주요 도시이며 산업과 문화가 발달한 지역입니다.",
-  "인천": "국제공항과 항만을 갖춘 국제 교류의 중심지입니다.",
-  "광주": "민주주의 역사와 문화예술이 중요한 도시입니다.",
-  "대전": "과학기술 연구기관이 모여 있는 연구 중심 도시입니다.",
-  "울산": "자동차·조선·석유화학 산업이 발달한 도시입니다.",
-  "세종": "대한민국의 행정중심복합도시입니다.",
-  "경기": "대한민국에서 인구가 가장 많은 광역자치단체입니다.",
-  "강원": "산과 바다, 관광자원이 풍부한 지역입니다.",
-  "충북": "대한민국 중부 내륙에 위치한 지역입니다.",
-  "충남": "산업과 농업이 함께 발달한 중부 지역입니다.",
-  "전북": "전통문화와 농생명 산업이 발달한 지역입니다.",
-  "전남": "해양과 섬, 농수산 자원이 풍부한 지역입니다.",
-  "경북": "역사문화 유산과 첨단 산업이 함께 있는 지역입니다.",
-  "경남": "기계·조선 산업과 해양도시가 발달한 지역입니다.",
-  "제주": "아름다운 자연환경과 관광자원을 가진 특별자치도입니다."
-};
+  const regionData = {
+    "서울": "대한민국의 수도이며 행정·경제·문화의 중심지입니다.",
+    "부산": "대한민국의 대표적인 항구도시이자 해양도시입니다.",
+    "대구": "영남권의 주요 도시이며 산업과 문화가 발달한 지역입니다.",
+    "인천": "국제공항과 항만을 갖춘 국제 교류의 중심지입니다.",
+    "광주": "민주주의 역사와 문화예술이 중요한 도시입니다.",
+    "대전": "과학기술 연구기관이 모여 있는 연구 중심 도시입니다.",
+    "울산": "자동차·조선·석유화학 산업이 발달한 도시입니다.",
+    "세종": "대한민국의 행정중심복합도시입니다.",
+    "경기": "대한민국에서 인구가 가장 많은 광역자치단체입니다.",
+    "강원": "산과 바다, 관광자원이 풍부한 지역입니다.",
+    "충북": "대한민국 중부 내륙에 위치한 지역입니다.",
+    "충남": "산업과 농업이 함께 발달한 중부 지역입니다.",
+    "전북": "전통문화와 농생명 산업이 발달한 지역입니다.",
+    "전남": "해양과 섬, 농수산 자원이 풍부한 지역입니다.",
+    "경북": "역사문화 유산과 첨단 산업이 함께 있는 지역입니다.",
+    "경남": "기계·조선 산업과 해양도시가 발달한 지역입니다.",
+    "제주": "아름다운 자연환경과 관광자원을 가진 특별자치도입니다."
+  };
 
-if (regionSearchButton) {
-  regionSearchButton.addEventListener("click", () => {
+  if (!regionSelect || !regionSearchButton || !regionResult) {
+    console.error("지역 정보 HTML 요소를 찾을 수 없습니다.");
+    return;
+  }
+
+  regionSearchButton.addEventListener("click", function () {
     const selectedRegion = regionSelect.value;
 
     if (!selectedRegion) {
@@ -281,13 +287,16 @@ if (regionSearchButton) {
     heading.textContent = selectedRegion + " 지역 정보";
 
     const description = document.createElement("p");
-    description.textContent = regionData[selectedRegion];
+    description.textContent =
+      regionData[selectedRegion] || "등록된 지역 정보가 없습니다.";
 
     const notice = document.createElement("small");
     notice.textContent = "지역 소개용 기본 정보입니다.";
 
     card.append(heading, description, notice);
-
     regionResult.replaceChildren(card);
+  });
+});
+
   });
 }
