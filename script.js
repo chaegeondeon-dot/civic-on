@@ -297,6 +297,3 @@ document.addEventListener("DOMContentLoaded", function () {
     regionResult.replaceChildren(card);
   });
 });
-
-  });
-}
